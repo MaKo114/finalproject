@@ -1,0 +1,20 @@
+name: roasts-compose
+
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: postgres_roast_db
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-1234}
+      POSTGRES_DB: ${POSTGRES_DB:-roasts_db}
+      TZ: Asia/Bangkok
+      PGTZ: Asia/Bangkok
+    volumes:
+      - roasts_pgdata:/var/lib/postgresql/data
+
+
+volumes:
+  roasts_pgdata:
