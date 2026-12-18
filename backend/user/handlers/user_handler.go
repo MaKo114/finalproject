@@ -67,6 +67,10 @@ func (h *UserHandler) Register(c fiber.Ctx) error {
 	if len(userData.Password) < 8 {
 		return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{"message": "password must be least 8 characters"})
 	}
+	if (userData.Password) != (userData.ConfirmPassword) {
+		fmt.Println("password", userData.Password, "confirm_password", userData.ConfirmPassword)
+		return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{"message": "password not match"})
+	}
 
 	err = h.userService.Register(userData)
 	if err != nil {
@@ -74,7 +78,7 @@ func (h *UserHandler) Register(c fiber.Ctx) error {
 		return c.Status(fiber.StatusInternalServerError).JSON(fiber.Map{"message": "internal server error"})
 	}
 
-	return c.SendStatus(fiber.StatusCreated)
+	return c.Status(fiber.StatusCreated).JSON(fiber.Map{"message": "user created"})
 }
 
 func (h *UserHandler) Login(c fiber.Ctx) error {
@@ -105,5 +109,8 @@ func (h *UserHandler) Login(c fiber.Ctx) error {
 		Secure:   false,
 	})
 
-	return c.Status(fiber.StatusOK).JSON(fiber.Map{"message": "login successful"})
+	return c.Status(fiber.StatusOK).JSON(fiber.Map{
+		"message": "login successful",
+		"token":   tokenString,
+	})
 }

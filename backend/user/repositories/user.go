@@ -1,6 +1,8 @@
 package repositories
 
 import (
+	"errors"
+
 	"github.com/MaKo114/ROASTS/user/dto"
 	"gorm.io/gorm"
 )
@@ -21,8 +23,11 @@ func (r *userRepository) GetUserByEmail(email string) (*dto.User, error) {
 
 	var user dto.User
 
-	tx := r.db.First(&user).Where("email = ?", email)
+	tx := r.db.Where("email = ?", email).First(&user)
 	if tx.Error != nil {
+		if errors.Is(tx.Error, gorm.ErrRecordNotFound) {
+			return nil, nil
+		}
 		return nil, tx.Error
 	}
 

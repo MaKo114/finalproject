@@ -10,7 +10,7 @@ type User struct {
 	Role         Role
 	Email        string `gorm:"unique;not null"`
 	HashPassword string `gorm:"not null"`
-	BirthDate    *time.Time
+	BirthDate    *string
 	PhoneNumber  *string `gorm:"size:10"`
 	CreatedAt    time.Time
 	UpdatedAt    time.Time
@@ -24,11 +24,12 @@ const (
 )
 
 type RequestUser struct {
-	Name        string     `json:"name"`
-	Email       string     `json:"email"`
-	Password    string     `json:"password"`
-	BirthDate   *time.Time `json:"birth_date"`
-	PhoneNumber *string    `json:"phone_number"`
+	Name            string  `json:"name"`
+	Email           string  `json:"email"`
+	Password        string  `json:"password"`
+	ConfirmPassword string  `json:"confirm_password"`
+	BirthDate       *string `json:"birth_date"`
+	PhoneNumber     *string `json:"phone_number"`
 }
 
 type LoginUser struct {
