@@ -4,7 +4,7 @@ import ThemedView from "@/components/ui/ThemedView";
 
 const cart = () => {
   return (
-    <ThemedView safe={true}>
+    <ThemedView safe={true} className="">
       <Text>Cart Page</Text>
     </ThemedView>
   );

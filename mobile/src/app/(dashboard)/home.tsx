@@ -1,4 +1,4 @@
-import RestaurantSection from "@/components/ui/RestaurantSection";
+import RestaurantSection from "@/components/ui/restaurants/RestaurantSection";
 import ThemedCard from "@/components/ui/ThemedCard";
 import ThemedView from "@/components/ui/ThemedView";
 

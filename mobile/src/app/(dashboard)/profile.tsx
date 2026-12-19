@@ -3,7 +3,7 @@ import { Text } from "react-native";
 
 const profile = () => {
   return (
-    <ThemedView safe>
+    <ThemedView safe className="">
       <Text>Profile Page</Text>
     </ThemedView>
   );

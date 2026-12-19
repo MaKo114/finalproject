@@ -1,8 +1,6 @@
-import { View, Text, FlatList, Image, TouchableOpacity, Pressable } from "react-native";
-import Octicons from "@react-native-vector-icons/octicons";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-type RestaurantItems = {
+
+export type RestaurantItems = {
   id: string;
   image: string;
   name: string;
@@ -10,7 +8,8 @@ type RestaurantItems = {
   rating: number;
 };
 
-const restaurant: RestaurantItems[] = [
+
+export const restaurants: RestaurantItems[] = [
   {
     id: "1",
     image: "https://picsum.photos/id/1060/200/200",
@@ -118,38 +117,4 @@ const restaurant: RestaurantItems[] = [
   },
 ];
 
-const RestaurantSection = () => {
-  const insets = useSafeAreaInsets();
-  return (
-    <View>
-      <FlatList
-        data={restaurant}
-        keyExtractor={(item) => item.id}
-        contentContainerStyle={{
-          paddingBottom: insets.bottom + 20,
-        }}
-        renderItem={({ item }) => (
-          <Pressable className="flex-row items-center gap-5 py-2 border-b border-b-gray-400" onPress={() => console.log('selected reataurant', item.id)}>
-            <View>
-              <Image
-                source={{ uri: item.image }}
-                style={{ width: 90, height: 90, borderRadius: 8 }}
-                resizeMode="cover"
-              />
-            </View>
-            <View className="flex-1 justify-around items-start gap-2">
-              <Text className="font-semibold">{item.name}</Text>
-              <Text>{item.description}</Text>
-              <View className="flex-row justify-center items-center gap-2">
-              <Octicons name="star-fill" size={14} color={"#FDDA0D"}></Octicons>
-              <Text>{item.rating}</Text>
-              </View>
-            </View>
-          </Pressable>
-        )}
-      />
-    </View>
-  );
-};
-
-export default RestaurantSection;
+export default restaurants;

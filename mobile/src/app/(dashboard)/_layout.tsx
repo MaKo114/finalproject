@@ -1,7 +1,10 @@
 import { Tabs } from "expo-router";
 import { Octicons } from "@react-native-vector-icons/octicons";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 const DashBoardLayout = () => {
+  const insets = useSafeAreaInsets();
+
   return (
     <Tabs
       screenOptions={{
@@ -9,7 +12,8 @@ const DashBoardLayout = () => {
         tabBarStyle: {
           backgroundColor: "gray",
           paddingTop: 10,
-          height: 90,
+          paddingBottom: Math.max(insets.bottom, 12),
+          height: 60 + Math.max(insets.bottom, 12),
         },
         tabBarActiveTintColor: "black",
         tabBarInactiveTintColor: "white",
@@ -19,11 +23,11 @@ const DashBoardLayout = () => {
         name="home"
         options={{
           title: "หน้าแรก",
-          tabBarIcon: ({ focused }) => (
+          tabBarIcon: ({ focused, color }) => (
             <Octicons
               name={focused ? "home-fill" : "home"}
               size={24}
-              color={"black"}
+              color={color}
             />
           ),
         }}
@@ -32,12 +36,8 @@ const DashBoardLayout = () => {
         name="order"
         options={{
           title: "รายการ",
-          tabBarIcon: ({ focused }) => (
-            <Octicons
-              name={focused ? "project-roadmap" : "project-roadmap"}
-              size={24}
-              color={"black"}
-            />
+          tabBarIcon: ({ color }) => (
+            <Octicons name="project-roadmap" size={24} color={color} />
           ),
         }}
       />
@@ -45,12 +45,8 @@ const DashBoardLayout = () => {
         name="cart"
         options={{
           title: "ตะกร้า",
-          tabBarIcon: ({ focused }) => (
-            <Octicons
-              name={focused ? "briefcase" : "briefcase"}
-              size={24}
-              color={"black"}
-            />
+          tabBarIcon: ({ color }) => (
+            <Octicons name="briefcase" size={24} color={color} />
           ),
         }}
       />
@@ -58,11 +54,11 @@ const DashBoardLayout = () => {
         name="profile"
         options={{
           title: "โปรไฟล์",
-          tabBarIcon: ({ focused }) => (
+          tabBarIcon: ({ focused, color }) => (
             <Octicons
               name={focused ? "person-fill" : "person"}
               size={24}
-              color={"black"}
+              color={color}
             />
           ),
         }}
