@@ -19,7 +19,7 @@ const index = () => {
       
       
       <View className="bg-red-400 m-4 p-4">
-        <Link href={"/profile"}>profile</Link>
+        <Link href={"/home"}>select Restaurant</Link>
       </View>
 
 

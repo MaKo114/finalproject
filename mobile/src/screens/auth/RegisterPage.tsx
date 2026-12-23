@@ -5,12 +5,7 @@ import { View, Text, TouchableWithoutFeedback, Keyboard } from "react-native";
 const RegisterPage = () => {
   return (
     <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
-      <View>
-        <RegisterForm />
-        <View className="flex justify-center items-center">
-          <Link href={"/(auth)/login"}>มีบัญขีอยู่แล้ว ?</Link>
-        </View>
-      </View>
+      <RegisterForm />
     </TouchableWithoutFeedback>
   );
 };

@@ -9,12 +9,7 @@ const LoginPage = () => {
 
   return (
     <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
-      <ThemedView safe className=" justify-center mx-4 px-4">
-        <LoginForm />
-        <View className="flex justify-center items-center">
-          <Link href={"/(auth)/register"}>ยังไม่ได้สมัครสมาชิก ?</Link>
-        </View>
-      </ThemedView>
+      <LoginForm />
     </TouchableWithoutFeedback>
   );
 };
