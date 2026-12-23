@@ -3,6 +3,8 @@ import { Checkbox } from "expo-checkbox";
 import { useState } from "react";
 import {
   Image,
+  KeyboardAvoidingView,
+  Platform,
   Pressable,
   ScrollView,
   Text,
@@ -22,6 +24,14 @@ const order = () => {
 
   return (
     <SafeAreaView edges={["top"]} className="flex-1">
+
+    <KeyboardAvoidingView
+        className="flex-1"
+        behavior={Platform.OS === "ios" ? "padding" : "height"}
+      >
+
+      
+
       {/* close btn */}
 
       <View className="relative">
@@ -39,7 +49,7 @@ const order = () => {
       </View>
 
       {/* menu */}
-      <ScrollView showsVerticalScrollIndicator={false} className="p-4">
+      <ScrollView showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled" className="p-4">
         <Text className="font-bold text-2xl">ข้าวไก่ต้ม</Text>
         <Text className="font-bold text-xl">{"\u0E3F"}50</Text>
         <Text className="">
@@ -87,6 +97,7 @@ const order = () => {
           <Text className="font-bold text-white">เพิ่มลงตะกร้า</Text>
         </Pressable>
       </ScrollView>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 };
