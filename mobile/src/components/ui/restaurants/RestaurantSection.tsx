@@ -10,20 +10,24 @@ import {
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useRouter } from "expo-router";
 
-import { useRestaurantStore, type RestaurantState } from "@/stores/restaurantStore";
+import {
+  useRestaurantStore,
+  type RestaurantState,
+} from "@/stores/restaurantStore";
 
+import restaurants from "@/mocks/restaurants";
 
 const RestaurantSection = () => {
   const insets = useSafeAreaInsets();
   const router = useRouter();
 
-
-const restaurants = useRestaurantStore((s: RestaurantState) => s.restaurants);
-const isLoading = useRestaurantStore((s: RestaurantState) => s.isLoading);
-const error = useRestaurantStore((s: RestaurantState) => s.error);
-const fetchRestaurants = useRestaurantStore((s: RestaurantState) => s.fetchRestaurants);
-
-
+  // const restaurants = useRestaurantStore((s: RestaurantState) => s.restaurants);
+  const isLoading = useRestaurantStore((s: RestaurantState) => s.isLoading);
+  const error = useRestaurantStore((s: RestaurantState) => s.error);
+  const fetchRestaurants = useRestaurantStore(
+    (s: RestaurantState) => s.fetchRestaurants,
+  );
+  
 
   useEffect(() => {
     void fetchRestaurants();
@@ -55,7 +59,7 @@ const fetchRestaurants = useRestaurantStore((s: RestaurantState) => s.fetchResta
     <View className="flex-1">
       <FlatList
         data={restaurants}
-        keyExtractor={(item) => item.ID}
+        keyExtractor={(item) => item.id}
         refreshing={isLoading}
         onRefresh={() => void fetchRestaurants()}
         contentContainerStyle={{
@@ -74,19 +78,19 @@ const fetchRestaurants = useRestaurantStore((s: RestaurantState) => s.fetchResta
             onPress={() => {
               router.push({
                 pathname: "/restaurants/[id]",
-                params: { id: item.ID },
+                params: { id: item.id },
               });
             }}
           >
             <Image
-              source={{ uri: item.Image }}
+              source={{ uri: item.image }}
               style={{ width: 90, height: 90, borderRadius: 8 }}
               resizeMode="cover"
             />
 
             <View className="flex-1 justify-around items-start gap-2">
-              <Text className="font-semibold">{item.Name}</Text>
-              <Text numberOfLines={2}>{item.Description}</Text>
+              <Text className="font-semibold">{item.name}</Text>
+              <Text numberOfLines={2}>{item.description}</Text>
             </View>
           </Pressable>
         )}
