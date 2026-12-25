@@ -5,7 +5,9 @@ export default function AuthLayout() {
   return (
     <>
       <StatusBar barStyle="auto" />
-      <Stack screenOptions={{ headerShown: false, animation: "default" }}></Stack>
+      <Stack
+        screenOptions={{ headerShown: false, animation: "default" }}
+      ></Stack>
     </>
   );
 }

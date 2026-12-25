@@ -1,7 +1,7 @@
-import { Stack } from "expo-router";
-import "../global.css";
-import { StatusBar, useColorScheme } from "react-native";
 import { Colors } from "@/constants/color";
+import { Stack } from "expo-router";
+import { StatusBar, useColorScheme } from "react-native";
+import "../global.css";
 
 export default function RootLayout() {
   const colorScheme = useColorScheme() === "dark" ? "dark" : "light";

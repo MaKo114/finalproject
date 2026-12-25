@@ -1,5 +1,5 @@
-import { Tabs } from "expo-router";
 import { Octicons } from "@react-native-vector-icons/octicons";
+import { Tabs } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 const DashBoardLayout = () => {
