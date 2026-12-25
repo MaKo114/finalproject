@@ -1,21 +1,24 @@
 import { HeaderProps } from "@/constants/header";
 import { Ionicons } from "@react-native-vector-icons/ionicons";
-import { Text, View } from "react-native";
+import { useRouter } from "expo-router";
+import { Pressable, Text, View } from "react-native";
 
 const Header = ({ showBack, title, showSearch }: HeaderProps) => {
+  const router = useRouter();
+
   return (
-    <View className="flex-row gap-4 items-center px-4 py-3 bg-white">
+    <View className="flex-row gap-4 items-center p-4 bg-white">
       {/* back btn */}
       {showBack && (
-        <View>
+        <Pressable onPress={() => router.push("..")}>
           <Ionicons name="arrow-back" size={24} />
-        </View>
+        </Pressable>
       )}
 
       {/* title */}
       {title && (
         <View>
-          <Text>{title}</Text>
+          <Text className="font-bold">{title}</Text>
         </View>
       )}
     </View>

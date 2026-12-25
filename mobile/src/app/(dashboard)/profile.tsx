@@ -1,4 +1,3 @@
-import ThemedView from "@/components/ui/ThemedView";
 import Ionicons from "@react-native-vector-icons/ionicons";
 import { Image, Pressable, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -6,6 +5,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 const profile = () => {
   return (
     <SafeAreaView edges={["top"]} className="flex-1">
+      
       {/* image and name */}
       <View className="flex-row justify-between items-center bg-white gap-3 p-4">
         <View className="flex-row items-center gap-3 flex-1">
@@ -58,7 +58,9 @@ const profile = () => {
       {/* logout btn */}
 
       <Pressable className="bg-white mt-4">
-        <Text className="text-center font-bold p-4 rounded-lg text-red-800 ">ออกจากระบบ</Text>
+        <Text className="text-center font-bold p-4 rounded-lg text-red-800 ">
+          ออกจากระบบ
+        </Text>
       </Pressable>
     </SafeAreaView>
   );
