@@ -1,0 +1,234 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Thai:wght@400;500;700&display=swap");
+
+.login {
+  --accent: #e35025;
+  --accent-hover: #c9431b;
+  --dark: #222222;
+  --ink: #0f172a;
+  --muted: #64748b;
+
+  display: grid;
+  grid-template-columns: minmax(0, 620fr) minmax(0, 820fr);
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: "Inter", "Noto Sans Thai", sans-serif;
+  color: var(--ink);
+  background: #fff;
+}
+
+.login *,
+.login *::before,
+.login *::after { box-sizing: border-box; }
+
+.login p,
+.login h1,
+.login ul { margin: 0; padding: 0; }
+
+/* ฝั่งซ้าย */
+.login__brand {
+  display: flex;
+  align-items: center;
+  padding: 48px clamp(32px, 5vw, 72px);
+  background: var(--dark);
+  color: #fff;
+}
+
+.login__logo {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 18px;
+  background: var(--accent);
+  font-size: 36px;
+  font-weight: 700;
+}
+
+.login .login__name {
+  margin-top: 24px;
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.login .login__tagline {
+  margin-top: 16px;
+  color: var(--accent);
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.login .login__desc {
+  margin-top: 18px;
+  color: #94a3b8;
+  font-size: 16px;
+  line-height: 1.2em;
+}
+
+.login .login__features {
+  margin-top: 20px;
+  list-style: none;
+  color: #e2e8f0;
+  font-size: 15px;
+}
+
+.login__features li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  line-height: 30px;
+}
+
+.login__features li::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* ฝั่งขวา */
+.login__panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+}
+
+.login__form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 420px;
+}
+
+.login__form h1 { font-size: 32px; line-height: 1.4; }
+
+.login .login__hint {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.login__form > label {
+  margin: 20px 0 6px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.login__form input:not([type="checkbox"]) {
+  width: 100%;
+  height: 50px;
+  padding: 0 16px;
+  border: 1px solid #000;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 16px; /* ต่ำกว่า 16px iOS จะซูมตอนโฟกัส */
+  color: var(--ink);
+  background: #fff;
+}
+
+.login__password { position: relative; }
+.login__form .login__password input { height: 52px; padding-right: 56px; }
+
+.login__eye {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  transform: translateY(-50%);
+  border: 0;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.login__options {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  font-size: 14px;
+}
+
+.login__remember {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.login__remember input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.login__link {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.login .login__error {
+  margin-top: 12px;
+  color: #b91c1c;
+  font-size: 14px;
+}
+
+.login__submit {
+  height: 54px;
+  margin-top: 18px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.login__submit:hover:not(:disabled) { background: var(--accent-hover); }
+.login__submit:disabled { opacity: 0.6; cursor: wait; }
+
+.login :is(input, button):focus-visible {
+  outline: 3px solid rgba(227, 80, 37, 0.45);
+  outline-offset: 2px;
+}
+
+.login .login__help {
+  margin-top: 20px;
+  color: #8b8b8b;
+  font-size: 13px;
+}
+
+/* แท็บเล็ตและมือถือ: เรียงบนลงล่าง */
+@media (max-width: 860px) {
+  .login {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+
+  .login__brand { justify-content: center; padding: 32px 24px; text-align: center; }
+  .login__logo { width: 56px; height: 56px; margin: 0 auto; border-radius: 14px; font-size: 28px; }
+  .login .login__name { margin-top: 14px; }
+  .login .login__tagline { margin-top: 6px; font-size: 17px; }
+  .login .login__desc,
+  .login .login__features { display: none; }
+
+  .login__panel { align-items: flex-start; padding: 32px 20px; }
+  .login__form h1 { font-size: 26px; }
+}
