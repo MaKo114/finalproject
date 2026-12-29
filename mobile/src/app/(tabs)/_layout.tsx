@@ -2,31 +2,53 @@ import { Octicons } from "@react-native-vector-icons/octicons";
 import { Tabs } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-const DashBoardLayout = () => {
+const TabsLayout = () => {
   const insets = useSafeAreaInsets();
+  const bottomOffset = Math.max(insets.bottom, 16);
 
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
         tabBarStyle: {
-          backgroundColor: "gray",
-          paddingTop: 10,
-          paddingBottom: Math.max(insets.bottom, 12),
-          height: 60 + Math.max(insets.bottom, 12),
+          borderRadius: 50,
+          marginHorizontal: 20,
+          height: 68,
+          bottom: bottomOffset,
+          position: "absolute",
+          backgroundColor: "white",
+          paddingHorizontal: 8,
+          paddingTop: 6,
+          paddingBottom: 6,
+          shadowColor: "#1a1a1a",
+          shadowOffset: { width: 0, height: 2 },
+          shadowOpacity: 0.2,
+          shadowRadius: 4,
+          elevation: 5,
         },
-        tabBarActiveTintColor: "black",
-        tabBarInactiveTintColor: "white",
+        tabBarItemStyle: {
+          justifyContent: "center",
+          alignItems: "center",
+          paddingVertical: 0,
+        },
+        tabBarLabelStyle: {
+          fontSize: 11,
+          lineHeight: 16,
+          marginTop: 2,
+        },
+        tabBarAllowFontScaling: false,
+        tabBarActiveTintColor: "#111827",
+        tabBarInactiveTintColor: "#9CA3AF",
       }}
     >
       <Tabs.Screen
-        name="home"
+        name="index"
         options={{
           title: "หน้าแรก",
           tabBarIcon: ({ focused, color }) => (
             <Octicons
               name={focused ? "home-fill" : "home"}
-              size={24}
+              size={22}
               color={color}
             />
           ),
@@ -37,7 +59,7 @@ const DashBoardLayout = () => {
         options={{
           title: "รายการ",
           tabBarIcon: ({ color }) => (
-            <Octicons name="project-roadmap" size={24} color={color} />
+            <Octicons name="project-roadmap" size={22} color={color} />
           ),
         }}
       />
@@ -46,7 +68,7 @@ const DashBoardLayout = () => {
         options={{
           title: "ตะกร้า",
           tabBarIcon: ({ color }) => (
-            <Octicons name="briefcase" size={24} color={color} />
+            <Octicons name="briefcase" size={22} color={color} />
           ),
         }}
       />
@@ -57,7 +79,7 @@ const DashBoardLayout = () => {
           tabBarIcon: ({ focused, color }) => (
             <Octicons
               name={focused ? "person-fill" : "person"}
-              size={24}
+              size={22}
               color={color}
             />
           ),
@@ -67,4 +89,4 @@ const DashBoardLayout = () => {
   );
 };
 
-export default DashBoardLayout;
+export default TabsLayout;

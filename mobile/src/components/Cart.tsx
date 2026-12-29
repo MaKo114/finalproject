@@ -1,13 +1,16 @@
+import ButtonCustom from "@/components/ButtonCustom";
 import Header from "@/components/Header";
+import { useRouter } from "expo-router";
 import { Image, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-const cart = () => {
+const Cart = () => {
+  const router = useRouter();
   return (
     <SafeAreaView className="flex-1" edges={["top"]}>
       <Header showBack title="รายการอาหารทั้งหมด" />
 
-      <ScrollView showsVerticalScrollIndicator={false} className="p-4">
+      <ScrollView showsVerticalScrollIndicator={false} className="p-4 ">
         <View className="bg-white p-2 rounded-md gap-2">
           {/* restaurant name */}
           <View className="flex-1 flex-row justify-between">
@@ -41,9 +44,16 @@ const cart = () => {
           </View>
           {/* end */}
         </View>
+
+        <ButtonCustom
+          bg="bg-orange-500"
+          color="text-white"
+          name="สรุปคำสั่งซื้อ"
+          onPress={() => router.push("/orders/[id]")}
+        />
       </ScrollView>
     </SafeAreaView>
   );
 };
 
-export default cart;
+export default Cart;

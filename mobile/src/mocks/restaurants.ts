@@ -1,5 +1,3 @@
-
-
 export type RestaurantItems = {
   id: string;
   image: string;
@@ -7,7 +5,6 @@ export type RestaurantItems = {
   description: string;
   rating: number;
 };
-
 
 export const restaurants: RestaurantItems[] = [
   {

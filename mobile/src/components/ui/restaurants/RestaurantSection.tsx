@@ -1,3 +1,4 @@
+import { useRouter } from "expo-router";
 import { useEffect } from "react";
 import {
   ActivityIndicator,
@@ -8,7 +9,6 @@ import {
   View,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { useRouter } from "expo-router";
 
 import {
   useRestaurantStore,
@@ -27,7 +27,6 @@ const RestaurantSection = () => {
   const fetchRestaurants = useRestaurantStore(
     (s: RestaurantState) => s.fetchRestaurants,
   );
-  
 
   useEffect(() => {
     void fetchRestaurants();
@@ -56,7 +55,7 @@ const RestaurantSection = () => {
   }
 
   return (
-    <View className="flex-1">
+    <View className="p-4">
       <FlatList
         data={restaurants}
         keyExtractor={(item) => item.id}

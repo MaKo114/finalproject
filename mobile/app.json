@@ -32,7 +32,11 @@
         {
           "backgroundColor": "#208AEF",
           "image": "./assets/images/splash-icon.png",
-          "imageWidth": 76
+          "imageWidth": 200,
+          "dark": {
+            "backgroundColor": "#111827",
+            "image": "./assets/images/splash-icon.png"
+          }
         }
       ],
       "@react-native-community/datetimepicker",
@@ -42,6 +46,5 @@
       "typedRoutes": true,
       "reactCompiler": true
     }
-    
   }
 }

@@ -2,10 +2,9 @@ import Ionicons from "@react-native-vector-icons/ionicons";
 import { Image, Pressable, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-const profile = () => {
+const Profile = () => {
   return (
     <SafeAreaView edges={["top"]} className="flex-1">
-      
       {/* image and name */}
       <View className="flex-row justify-between items-center bg-white gap-3 p-4">
         <View className="flex-row items-center gap-3 flex-1">
@@ -66,4 +65,4 @@ const profile = () => {
   );
 };
 
-export default profile;
+export default Profile;
