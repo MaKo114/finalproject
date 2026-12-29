@@ -1,4 +1,4 @@
-type categoriesType = {
+export type categoriesType = {
   id: string;
   name: string;
 };

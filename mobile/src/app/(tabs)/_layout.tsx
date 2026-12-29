@@ -37,7 +37,7 @@ const TabsLayout = () => {
           marginTop: 2,
         },
         tabBarAllowFontScaling: false,
-        tabBarActiveTintColor: "#111827",
+        tabBarActiveTintColor: "#f97316",
         tabBarInactiveTintColor: "#9CA3AF",
       }}
     >

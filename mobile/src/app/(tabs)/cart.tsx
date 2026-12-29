@@ -1,13 +1,7 @@
-import Header from "@/components/Header";
-import { Text, View } from "react-native";
+import Cart from "@/components/Cart";
 
 const cart = () => {
-  return (
-    <View>
-      <Header showBack showProfile title="cart" />
-      <Text>cart</Text>
-    </View>
-  );
+  return <Cart />;
 };
 
 export default cart;

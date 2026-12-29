@@ -13,7 +13,8 @@ import {
 
 import CategoryCustom from "@/components/CategoryCustom";
 import Header from "@/components/Header";
-import restaurants from "@/mocks/restaurants";
+import categories from "@/mocks/categories";
+import { useRestaurantStore } from "@/stores/useRestaurantStore";
 import Ionicons from "@react-native-vector-icons/ionicons";
 import { useRouter } from "expo-router";
 import { useState } from "react";
@@ -22,6 +23,7 @@ const home = () => {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const [isLoading, setIsLoading] = useState(false);
+  const restaurants = useRestaurantStore((s) => s.restaurants);
 
   if (isLoading) {
     return (
@@ -60,7 +62,7 @@ const home = () => {
         ListHeaderComponent={
           <View>
             <Header title="Home" />
-            
+            <CategoryCustom categories={categories} />
           </View>
         }
         ListEmptyComponent={
