@@ -1,0 +1,114 @@
+@import "./ReadyPickup.css";
+
+.unclaimed__alert {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 12px;
+  padding: 12px 16px;
+  border: 1px solid #fca5a5;
+  border-radius: 12px;
+  background: #fef2f2;
+  color: #dc2626;
+  font-size: 14px;
+}
+
+.unclaimed__alert span {
+  font-size: 12px;
+}
+
+.unclaimed__sub {
+  display: block;
+  color: #dc2626;
+  font-size: 12px;
+}
+
+.unclaimed__panel {
+  margin-top: 12px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: white;
+}
+
+.unclaimed__panel h2 {
+  margin: 0 0 12px;
+  font-size: 16px;
+}
+
+.unclaimed__table-wrap {
+  overflow-x: auto;
+}
+
+.unclaimed__table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.unclaimed__table th {
+  padding: 10px 12px;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 12px;
+  text-align: left;
+}
+
+.unclaimed__table td {
+  padding: 12px;
+  border-top: 1px solid #e5e7eb;
+  background: #fff5f5;
+}
+
+.unclaimed__phone {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.unclaimed__wait {
+  color: #dc2626;
+  font-weight: 700;
+}
+
+.unclaimed__actions {
+  display: flex;
+  gap: 6px;
+}
+
+.unclaimed__actions .btn {
+  flex: none;
+  padding: 8px 12px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.unclaimed__contacted {
+  padding: 8px 4px;
+  color: #16a34a;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.unclaimed__input {
+  width: 100%;
+  box-sizing: border-box;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 15px;
+}
+
+/* มือถือ: กล่องสรุปเรียง 2 คอลัมน์ */
+@media (max-width: 600px) {
+  .kitchen__summary {
+    flex-wrap: wrap;
+  }
+
+  .kitchen__summary .summary-box {
+    flex-basis: calc(50% - 4px);
+    box-sizing: border-box;
+  }
+}

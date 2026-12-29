@@ -1,0 +1,207 @@
+/* ใช้สไตล์พื้นฐาน (พื้นหลัง, ปุ่ม, หน้าต่าง) จาก KitchenQueue.css */
+
+/* หัวหน้า */
+.pickup__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: white;
+}
+
+.pickup__header h1 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.pickup__header p {
+  margin: 4px 0 0;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.pickup__header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pickup__count {
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: #ecfdf3;
+  color: #15803d;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.btn--orange {
+  background: #e35025;
+  color: white;
+  white-space: nowrap;
+}
+
+.btn--outline-orange {
+  border-color: #f59e0b;
+  background: white;
+  color: #c2410c;
+}
+
+/* การ์ด */
+.pickup__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.pickup-card {
+  display: flex;
+  flex-direction: column;
+  padding: 14px 18px;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background: white;
+  font-family: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pickup-card:hover {
+  border-color: #cbd5e1;
+}
+
+/* รอเกิน 10 นาที: การ์ดสีแดง */
+.pickup-card--late {
+  border-color: #dc2626;
+  background: #fff5f5;
+}
+
+.pickup-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.pickup-card__top strong {
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.pickup-card__wait {
+  padding: 3px 10px;
+  border-radius: 8px;
+  background: #e2e8f0;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.pickup-card--late .pickup-card__wait {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.pickup-card__info {
+  margin: 6px 0 0;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e5e7eb;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.pickup-card__items p {
+  margin: 10px 0 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.pickup-card__hint {
+  margin: auto 0 0;
+  padding-top: 12px;
+  color: #64748b;
+  font-size: 12px;
+  text-align: center;
+}
+
+/* หน้าต่าง QR */
+.pickup-dialog {
+  text-align: center;
+}
+
+.pickup-dialog__queue {
+  margin: 4px 0;
+  font-size: 48px;
+  font-weight: 800;
+}
+
+.pickup-dialog__qr {
+  width: 200px;
+  height: 200px;
+  margin: 14px auto;
+  border: 2px solid #94a3b8;
+  border-radius: 8px;
+  /* เส้นทแยง 2 เส้นเป็นรูป X (กล่องแทนรูปภาพ) */
+  background:
+    linear-gradient(to top right, transparent calc(50% - 1px), #94a3b8 50%, transparent calc(50% + 1px)),
+    linear-gradient(to bottom right, transparent calc(50% - 1px), #94a3b8 50%, transparent calc(50% + 1px)),
+    #f8fafc;
+}
+
+.pickup-dialog__status {
+  display: inline-block;
+  margin: 0 0 8px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #fef3c7;
+  color: #b45309;
+  font-size: 13px;
+}
+
+.pickup-dialog__full {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.pickup-dialog__test {
+  margin-top: 12px;
+  border: none;
+  background: none;
+  color: #64748b;
+  font-family: inherit;
+  font-size: 12px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.pickup-dialog .dialog__option,
+.pickup-dialog .dialog__label {
+  text-align: left;
+}
+
+.pickup-dialog__note {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-size: 13px;
+  text-align: left;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* มือถือ */
+@media (max-width: 600px) {
+  .pickup__header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
