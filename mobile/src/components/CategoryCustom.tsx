@@ -1,15 +1,23 @@
-import categories from "@/mocks/categories";
-import { Text, View } from "react-native";
-type CategoryCustomProps = {};
+import { categoriesType } from "@/mocks/categories";
+import { FlatList, Pressable, Text, View } from "react-native";
+type CategoryCustomProps = {
+  categories: categoriesType[];
+};
 
-const CategoryCustom = () => {
+const CategoryCustom = ({ categories }: CategoryCustomProps) => {
   return (
-    <View>
-      {categories.map((item) => (
-        <View key={item.id}>
-          <Text>{item.name}</Text>
-        </View>
-      ))}
+    <View className="flex-row gap-2 mt-4 px-4">
+      <FlatList
+        data={categories}
+        contentContainerStyle={{ gap: 8 }}
+        renderItem={({ item, index }) => (
+          <Pressable className="p-2 bg-white rounded-xl border border-gray-500">
+            <Text>{item.name}</Text>
+          </Pressable>
+        )}
+        horizontal
+        showsHorizontalScrollIndicator={false}
+      />
     </View>
   );
 };

@@ -1,3 +1,4 @@
+import { useCartStore } from "@/stores/useCartStore";
 import Ionicons from "@react-native-vector-icons/ionicons";
 import { Checkbox } from "expo-checkbox";
 import { useRouter } from "expo-router";
@@ -22,10 +23,27 @@ const toppings = [
 ];
 
 const MenuModal = () => {
+  const payload = {
+    restaurantId: "1",
+    restaurantName: "ร้านข้าวมันไก่ เอ้กอี้เอ้กเอ้ก",
+    items: [
+      {
+        lineId: String(Date.now()), // หรือ crypto.randomUUID() / uuid
+        menuId: "menu-1",
+        name: "ข้าวมันไก่ต้ม",
+        basePrice: 50,
+        unitPrice: 65,
+        qty: 1,
+        note: "แยกน้ำจิ้ม",
+        options: [{ id: "1", name: "ไก่ทอด", priceDelta: 15 }],
+      },
+    ],
+  };
   const [selectedToppings, setSelectedToppings] = useState<string[]>([]);
   const [note, setNote] = useState("");
   const router = useRouter();
   const insets = useSafeAreaInsets();
+  const addToCart = useCartStore((s) => s.addMenuToCart);
 
   const toggleTopping = (id: string) => {
     setSelectedToppings((prev) =>
@@ -123,8 +141,12 @@ const MenuModal = () => {
             {/* add to cart btn */}
             <ButtonCustom
               name="เพิ่มลงตะกร้า"
-              bg="bg-orange-500"
+              bg={`bg-orange-500`}
               color="text-white"
+              onPress={() => {
+                addToCart(payload);
+                router.back();
+              }}
             />
           </View>
         </ScrollView>

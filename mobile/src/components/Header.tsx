@@ -1,4 +1,5 @@
 import { HeaderProps } from "@/constants/header";
+import { useCartStore } from "@/stores/useCartStore";
 import { Ionicons } from "@react-native-vector-icons/ionicons";
 import { useRouter } from "expo-router";
 import { Pressable, Text, View } from "react-native";
@@ -11,6 +12,7 @@ const Header = ({
   showProfile,
 }: HeaderProps) => {
   const router = useRouter();
+  const cartGroups = useCartStore((s) => s.cartGroups);
 
   return (
     <View className="flex-row justify-between items-center p-4 bg-white">
@@ -34,7 +36,10 @@ const Header = ({
       <View>
         {showCart && (
           <Pressable onPress={() => router.push("/(tabs)/cart")}>
-            <Ionicons name="bag-outline" size={24} />
+            <Ionicons name="bag-outline" size={24} className="relative" />
+            {cartGroups.length >= 1 && (
+              <View className="absolute -top-0.5 right-0 bg-red-500 w-3 h-3 rounded-full"></View>
+            )}
           </Pressable>
         )}
         {showProfile && (
