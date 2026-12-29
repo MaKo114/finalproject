@@ -4,4 +4,6 @@ export type HeaderProps = {
   onBackPress?: () => void;
   showSearch?: boolean;
   onSearchPress?: () => void;
+  showCart?: boolean;
+  showProfile?: boolean;
 };

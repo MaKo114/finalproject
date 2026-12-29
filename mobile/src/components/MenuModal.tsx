@@ -1,17 +1,19 @@
 import Ionicons from "@react-native-vector-icons/ionicons";
 import { Checkbox } from "expo-checkbox";
+import { useRouter } from "expo-router";
 import { useState } from "react";
 import {
-    Image,
-    KeyboardAvoidingView,
-    Platform,
-    Pressable,
-    ScrollView,
-    Text,
-    TextInput,
-    View,
+  Image,
+  KeyboardAvoidingView,
+  Platform,
+  Pressable,
+  ScrollView,
+  Text,
+  TextInput,
+  View,
 } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import ButtonCustom from "./ButtonCustom";
 
 const toppings = [
   { id: "1", name: "ไก่ทอด", value: 15 },
@@ -20,86 +22,114 @@ const toppings = [
 ];
 
 const MenuModal = () => {
-  const [isChecked, setChecked] = useState(false);
+  const [selectedToppings, setSelectedToppings] = useState<string[]>([]);
+  const [note, setNote] = useState("");
+  const router = useRouter();
+  const insets = useSafeAreaInsets();
+
+  const toggleTopping = (id: string) => {
+    setSelectedToppings((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
+    );
+  };
 
   return (
-    <SafeAreaView edges={["top"]} className="flex-1">
+    <View className="flex-1 bg-white">
       <KeyboardAvoidingView
         className="flex-1"
         behavior={Platform.OS === "ios" ? "padding" : "height"}
       >
-        {/* close btn */}
-
-        <View className="relative">
-          {/* cover */}
-          <Image
-            source={{
-              uri: "https://www.eatingthaifood.com/wp-content/uploads/2014/08/thai-khao-man-gai-recipe-1.jpg",
-            }}
-            style={{ width: "100%", height: 200 }}
-            resizeMode="cover"
-          />
-          <View className="absolute top-2 left-2 rounded-full bg-black/50 items-center justify-center">
-            <Ionicons name="close" color={"white"} size={24} />
-          </View>
-        </View>
-
-        {/* menu */}
         <ScrollView
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
-          className="p-4"
+          contentContainerStyle={{ paddingBottom: insets.bottom + 24 }}
+          className="flex-1"
         >
-          <Text className="font-bold text-2xl">ข้าวไก่ต้ม</Text>
-          <Text className="font-bold text-xl">{"\u0E3F"}50</Text>
-          <Text className="">
-            “ข้าวมันไก่” อาหารจานเดียวเร่งด่วนกินง่ายกินเมื่อไหร่ทั้งอิ่มทั้งฟิน
-            เมนูจานโปรดของใครหลาย ๆ คน ที่จริงทำไม่ยากเลยนะคะ แต่ต้องมีเคล็ดลับในการทำเล็ก
-            ๆ น้อย ๆ
-          </Text>
+          {/* cover + close btn */}
+          <View className="relative">
+            <Image
+              source={{
+                uri: "https://www.eatingthaifood.com/wp-content/uploads/2014/08/thai-khao-man-gai-recipe-1.jpg",
+              }}
+              style={{ width: "100%", height: 220 }}
+              resizeMode="cover"
+            />
 
-          {/* topping */}
-          <View className="mt-4 gap-2">
-            <Text className="font-bold">ท็อปปิ้ง</Text>
-            <View className="gap-2">
-              {toppings.map((item) => (
-                <View key={item.id} className="flex-row gap-2">
-                  <Checkbox
-                    value={isChecked}
-                    onValueChange={setChecked}
-                    color={isChecked ? "#4630EB" : undefined}
-                  />
-                  <View className="flex-1 flex-row justify-between">
-                    <Text>{item.name}</Text>
-                    <Text>+{item.value}</Text>
-                  </View>
-                </View>
-              ))}
+            <Pressable
+              onPress={() => router.back()}
+              hitSlop={8}
+              style={{ top: insets.top + 8, left: 16 }}
+              className="absolute w-10 h-10 rounded-full bg-black/55 items-center justify-center active:opacity-80"
+            >
+              <Ionicons name="close" color="#FFFFFF" size={22} />
+            </Pressable>
+          </View>
+
+          {/* menu */}
+
+          <View className="p-4">
+            <Text className="font-bold text-2xl text-gray-900">ข้าวไก่ต้ม</Text>
+            <Text className="font-bold text-xl text-orange-500 mt-1">฿50</Text>
+            <Text className="text-gray-600 mt-2 leading-5">
+              “ข้าวมันไก่” อาหารจานเดียวเร่งด่วนกินง่ายกินเมื่อไหร่ทั้งอิ่มทั้งฟิน
+              เมนูจานโปรดของใครหลาย ๆ คน ที่จริงทำไม่ยากเลยนะคะ
+              แต่ต้องมีเคล็ดลับในการทำเล็ก ๆ น้อย ๆ
+            </Text>
+
+            {/* topping */}
+            <View className="mt-5 gap-3">
+              <Text className="font-bold text-base text-gray-900">ท็อปปิ้ง</Text>
+              <View className="gap-3">
+                {toppings.map((item) => {
+                  const checked = selectedToppings.includes(item.id);
+
+                  return (
+                    <Pressable
+                      key={item.id}
+                      onPress={() => toggleTopping(item.id)}
+                      className="flex-row items-center gap-3 py-1"
+                    >
+                      <Checkbox
+                        value={checked}
+                        onValueChange={() => toggleTopping(item.id)}
+                        color={checked ? "#F97316" : undefined}
+                      />
+                      <View className="flex-1 flex-row justify-between items-center">
+                        <Text className="text-gray-800">{item.name}</Text>
+                        <Text className="text-gray-600">+{item.value}</Text>
+                      </View>
+                    </Pressable>
+                  );
+                })}
+              </View>
             </View>
-          </View>
 
-          {/* note */}
-          <View className="mt-4 gap-2">
-            <Text className="font-bold">หมายเหตุ</Text>
-            <TextInput
-              maxLength={150}
-              textAlignVertical="top"
-              multiline
-              style={{ minHeight: 100 }}
-              className="border rounded-md p-5"
-            ></TextInput>
-          </View>
+            {/* note */}
+            <View className="mt-5 gap-2">
+              <Text className="font-bold text-base text-gray-900">หมายเหตุ</Text>
+              <TextInput
+                value={note}
+                onChangeText={setNote}
+                maxLength={150}
+                textAlignVertical="top"
+                multiline
+                placeholder="เช่น ไม่เอาหนัง แยกน้ำจิ้ม"
+                placeholderTextColor="#9CA3AF"
+                style={{ minHeight: 100 }}
+                className="border border-gray-300 rounded-xl p-3.5 text-gray-900 bg-white"
+              />
+            </View>
 
-          {/* add to cart btn */}
-          <Pressable
-            className="bg-orange-400 justify-center items-center mt-4"
-            style={{ width: "100%", height: "50", borderRadius: 20 }}
-          >
-            <Text className="font-bold text-white">เพิ่มลงตะกร้า</Text>
-          </Pressable>
+            {/* add to cart btn */}
+            <ButtonCustom
+              name="เพิ่มลงตะกร้า"
+              bg="bg-orange-500"
+              color="text-white"
+            />
+          </View>
         </ScrollView>
       </KeyboardAvoidingView>
-    </SafeAreaView>
+    </View>
   );
 };
 

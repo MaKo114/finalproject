@@ -16,11 +16,24 @@ export default function RootLayout() {
           headerTintColor: "#ffff",
         }}
       >
-        <Stack.Screen name="index" options={{ title: "Home" }} />
         <Stack.Screen name="(auth)" options={{ headerShown: false }} />
-        <Stack.Screen name="(dashboard)" options={{ headerShown: false }} />
+        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen
           name="restaurants/[id]"
+          options={{
+            headerShown: false,
+          }}
+        />
+        <Stack.Screen
+          name="menus/[id]"
+          options={{
+            presentation: "fullScreenModal",
+            animation: "slide_from_bottom",
+            headerShown: false,
+          }}
+        />
+        <Stack.Screen
+          name="orders/[id]"
           options={{
             headerShown: false,
           }}
