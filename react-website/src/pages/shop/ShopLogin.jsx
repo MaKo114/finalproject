@@ -1,7 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
 import shopUsers from "../../mocks/shopUsers";
-// ใช้ CSS ชุดเดียวกับหน้า Admin เพื่อให้หน้าตาเป็น template เดียวกัน
 import "../admin/AdminLogin.css";
 
 const FEATURES = [
@@ -28,13 +26,11 @@ export default function ShopLogin() {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [user, setUser] = useState(null);
-  const navigate = useNavigate();
 
   function handleSubmit(event) {
     event.preventDefault();
     setError("");
 
-    // หาบัญชีที่อีเมลและรหัสผ่านตรงกัน (ยังไม่ต่อหลังบ้าน)
     const found = shopUsers.find(
       (u) => u.email === email && u.password === password
     );
@@ -44,13 +40,6 @@ export default function ShopLogin() {
       return;
     }
 
-    // Staff → ไปหน้าคิวครัว
-    if (found.role === "Staff") {
-      navigate("/shop/kitchen");
-      return;
-    }
-
-    // TODO: Owner → ภาพรวมร้าน (ยังไม่มีหน้า)
     setUser(found);
   }
 

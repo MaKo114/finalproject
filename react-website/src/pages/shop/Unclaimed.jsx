@@ -4,7 +4,6 @@ import mockUnclaimed from "../../mocks/unclaimedOrders";
 import "./KitchenQueue.css";
 import "./Unclaimed.css";
 
-// วิธีจัดการอาหารก่อนปิดออเดอร์ ("มารับช้า" ไม่ต้องเลือก ระบบบันทึกเองเมื่อลูกค้ามาสแกนทีหลัง)
 const DISPOSALS = [
   { value: "ทิ้ง", detail: "อาหารเสียคุณภาพ ทิ้งแล้ว" },
   { value: "พนักงานนำไปใช้", detail: "พนักงานในร้านนำไปรับประทาน" },
@@ -14,12 +13,10 @@ function Unclaimed() {
   const [orders, setOrders] = useState(mockUnclaimed);
   const [message, setMessage] = useState("");
 
-  // ออเดอร์ที่เปิดหน้าต่างปิดออเดอร์อยู่ (null = ไม่ได้เปิด)
   const [closeOrder, setCloseOrder] = useState(null);
   const [disposal, setDisposal] = useState(DISPOSALS[0].value);
   const [note, setNote] = useState("");
 
-  // ตัวเลขสรุป
   let totalValue = 0;
   let longestWait = 0;
   let longestId = "-";
@@ -88,7 +85,7 @@ function Unclaimed() {
           </div>
         )}
 
-        {/* ตัวเลขสรุป */}
+        {/* ตัวเลขรวม */}
         <div className="kitchen__summary">
           <div className="summary-box">
             <span>ไม่มารับวันนี้</span>
