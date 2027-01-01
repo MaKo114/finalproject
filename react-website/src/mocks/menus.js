@@ -1,6 +1,7 @@
 const menus = [
   {
     id: 1, name: "ข้าวมันไก่ต้ม", category: "ข้าวมันไก่", price: 45, available: true,
+    description: "ข้าวหอมมะลิหุงด้วยน้ำซุปไก่ เสิร์ฟพร้อมไก่ต้มเนื้อนุ่ม น้ำจิ้มเต้าเจี้ยวสูตรเด็ด และน้ำซุปร้อน ๆ",
     options: [
       { id: 101, name: "ไก่ต้ม", price: 0, available: true },
       { id: 102, name: "พิเศษ (เพิ่มไก่)", price: 10, available: true },
