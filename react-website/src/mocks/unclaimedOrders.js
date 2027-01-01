@@ -16,6 +16,12 @@ const unclaimedOrders = [
     waitMinutes: 45, 
     contacted: true },
   { id: "A-030", 
+    customer: "นาย ค.", 
+    phone: "xxx-xxx-xxxx", 
+    items: "1× ชานมไข่มุก", 
+    total: 35, 
+    readyAt: "12:14", 
+    waitMinutes: 36, 
     contacted: false },
 ];
 

@@ -1,0 +1,39 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ล้างสไตล์เริ่มต้นของ browser เฉพาะในหน้าฝั่งร้าน (กล่องที่มี class "shop")
+   หน้า Admin ของทีมไม่มี class นี้ จึงไม่โดนผลกระทบ
+   ใช้ :where() เพื่อให้ class ของ Tailwind (เช่น bg-accent) ทับได้เสมอ */
+@layer base {
+  :where(.shop),
+  :where(.shop) *,
+  :where(.shop) *::before,
+  :where(.shop) *::after {
+    box-sizing: border-box;
+    border-width: 0;
+    border-style: solid;
+    border-color: #e5e7eb;
+  }
+
+  :where(.shop) :where(h1, h2, p, ul) {
+    margin: 0;
+    padding: 0;
+  }
+
+  :where(.shop) :where(button, input, textarea) {
+    font: inherit;
+    color: inherit;
+  }
+
+  :where(.shop) button {
+    background: transparent;
+    cursor: pointer;
+  }
+
+  :where(.shop) button:disabled {
+    cursor: not-allowed;
+  }
+}
